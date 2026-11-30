@@ -1,0 +1,50 @@
+version: 1
+budgets: {quick: 8, medium: 20, full: 40}
+training_seeds: [19, 41, 83, 163, 317]
+primary_training_seed: 19
+sampling_ratios: [0.25, 0.5]
+ratio_tie: smaller_nominal_ratio
+boosting:
+  default_count: 200
+  cap: 800
+  patience: 30
+  min_delta: 0.0
+  candidates: {quick: [50, 100, 200], medium: [100, 200, 400]}
+families:
+  prevalence: {defaults: {}, search: {}}
+  recency: {defaults: {}, search: {}}
+  rule: {defaults: {}, search: {}}
+  checklist: {defaults: {}, search: {}}
+  logistic:
+    fixed: {solver: saga, max_iter: 5000, tol: 0.0001}
+    defaults: {C: 1.0, l1_ratio: 0.0}
+    search:
+      C: {kind: log_float, low: 0.01, high: 100.0}
+      l1_ratio: {kind: float, low: 0.0, high: 1.0}
+  forest:
+    fixed: {n_estimators: 200, n_jobs: 1}
+    defaults: {max_depth: 8, min_samples_leaf: 20, max_features: sqrt}
+    search:
+      max_depth: {kind: categorical, choices: [4, 8, 12, null]}
+      min_samples_leaf: {kind: categorical, choices: [5, 20, 50]}
+      max_features: {kind: categorical, choices: [sqrt, half, all]}
+  tree:
+    defaults: {max_depth: 3, min_samples_leaf: 0.03, ccp_alpha: 0.0}
+    search:
+      max_depth: {kind: categorical, choices: [2, 3, 4, 5]}
+      min_samples_leaf: {kind: categorical, choices: [0.01, 0.03, 0.05]}
+      ccp_alpha: {kind: float, low: 0.0, high: 0.02}
+  lightgbm:
+    fixed: {objective: binary, metric: 'None', deterministic: true, force_col_wise: true, num_threads: 1}
+    defaults: {num_leaves: 15, learning_rate: 0.05, min_child_samples: 50, reg_lambda: 1.0, reg_alpha: 0.0}
+    search:
+      num_leaves: {kind: categorical, choices: [7, 15, 31]}
+      learning_rate: {kind: log_float, low: 0.02, high: 0.15}
+      min_child_samples: {kind: categorical, choices: [20, 50, 100]}
+      reg_lambda: {kind: log_float, low: 0.01, high: 10.0}
+      reg_alpha: {kind: categorical, choices: [0.0, 0.1, 1.0]}
+  scorecard:
+    fixed: {max_features: 6, max_ordinary_bins: 3, missing_bins: 1, min_ordinary_fraction: 0.05, smoothing: 0.5, points_to_double_odds: 10, reference_points: 50}
+    defaults: {C: 1.0}
+    search:
+      C: {kind: log_float, low: 0.01, high: 100.0}

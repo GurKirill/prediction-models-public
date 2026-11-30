@@ -1,0 +1,8 @@
+{
+  "project": "replace-with-project",
+  "dataset": "activation_smoke",
+  "location": "US",
+  "bucket": "replace-with-bucket",
+  "prefix": "ml/activation",
+  "upload_scripts": false
+}

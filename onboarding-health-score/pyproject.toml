@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "onboarding-health-score"
+version = "0.1.0"
+description = "SaaS repeat attendance prediction with a separate KKBox engagement benchmark"
+requires-python = ">=3.11,<3.13"
+license = "MIT"
+dependencies = [
+ "scipy>=1.11,<2", "numpy>=1.26,<3", "pandas>=2.2,<3", "pyarrow>=17", "duckdb>=1.1",
+ "scikit-learn>=1.5,<2", "lightgbm>=4.5,<5", "optuna>=4,<6",
+ "imbalanced-learn>=0.13,<0.15", "pandera[pandas]>=0.22", "skops>=0.11",
+ "matplotlib>=3.9", "seaborn>=0.13", "lifelines>=0.30", "statsmodels>=0.14",
+ "pyyaml>=6", "nbformat>=5.10", "nbclient>=0.10", "ipykernel>=6",
+]
+[dependency-groups]
+cloud = [
+ "onnx>=1.17,<2", "onnxruntime>=1.20,<2",
+ "google-cloud-bigquery>=3.25,<4", "google-cloud-storage>=2.18,<4",
+]
+dev = ["pytest>=8", "hypothesis>=6", "ruff>=0.9", "mypy>=1.14", "pandas-stubs", "types-PyYAML"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/saas_sim", "src/temporal_ml", "src/activation", "src/sim_diagnostics"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = true

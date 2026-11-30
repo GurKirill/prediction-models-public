@@ -1,0 +1,1662 @@
+churn-risk-modeling:¢é
+2
+
+constant_0
+raw_declared_team_sizevalue_0"Add
+%
+value_0
+
+constant_0value_1"Equal
+#
+value_0
+
+constant_0value_2"Sub
+.
+value_1
+
+constant_0
+value_2value_3"Where
+
+value_0value_4"Log
+ 
+value_4
+value_3value_5"Div
+/
+raw_declared_team_size
+value_5value_6"Mul
+:
+value_1
+raw_declared_team_size
+value_6value_7"Where
+/
+
+constant_1
+raw_plan_seat_limitvalue_8"Add
+%
+value_8
+
+constant_1value_9"Equal
+$
+value_8
+
+constant_1value_10"Sub
+0
+value_9
+
+constant_1
+value_10value_11"Where
+
+value_8value_12"Log
+#
+value_12
+value_11value_13"Div
+.
+raw_plan_seat_limit
+value_13value_14"Mul
+9
+value_9
+raw_plan_seat_limit
+value_14value_15"Where
+/
+
+constant_2
+raw_renewed_cyclesvalue_16"Add
+'
+value_16
+
+constant_2value_17"Equal
+%
+value_16
+
+constant_2value_18"Sub
+1
+value_17
+
+constant_2
+value_18value_19"Where
+
+value_16value_20"Log
+#
+value_20
+value_19value_21"Div
+-
+raw_renewed_cycles
+value_21value_22"Mul
+9
+value_17
+raw_renewed_cycles
+value_22value_23"Where
+8
+
+constant_3
+raw_prior_autorenew_togglesvalue_24"Add
+'
+value_24
+
+constant_3value_25"Equal
+%
+value_24
+
+constant_3value_26"Sub
+1
+value_25
+
+constant_3
+value_26value_27"Where
+
+value_24value_28"Log
+#
+value_28
+value_27value_29"Div
+6
+raw_prior_autorenew_toggles
+value_29value_30"Mul
+B
+value_25
+raw_prior_autorenew_toggles
+value_30value_31"Where
+7
+
+constant_4
+raw_prior_payment_failuresvalue_32"Add
+'
+value_32
+
+constant_4value_33"Equal
+%
+value_32
+
+constant_4value_34"Sub
+1
+value_33
+
+constant_4
+value_34value_35"Where
+
+value_32value_36"Log
+#
+value_36
+value_35value_37"Div
+5
+raw_prior_payment_failures
+value_37value_38"Mul
+A
+value_33
+raw_prior_payment_failures
+value_38value_39"Where
+9
+
+constant_5
+raw_prior_payment_recoveriesvalue_40"Add
+'
+value_40
+
+constant_5value_41"Equal
+%
+value_40
+
+constant_5value_42"Sub
+1
+value_41
+
+constant_5
+value_42value_43"Where
+
+value_40value_44"Log
+#
+value_44
+value_43value_45"Div
+7
+raw_prior_payment_recoveries
+value_45value_46"Mul
+C
+value_41
+raw_prior_payment_recoveries
+value_46value_47"Where
+-
+
+constant_6
+raw_prior_lapsesvalue_48"Add
+'
+value_48
+
+constant_6value_49"Equal
+%
+value_48
+
+constant_6value_50"Sub
+1
+value_49
+
+constant_6
+value_50value_51"Where
+
+value_48value_52"Log
+#
+value_52
+value_51value_53"Div
++
+raw_prior_lapses
+value_53value_54"Mul
+7
+value_49
+raw_prior_lapses
+value_54value_55"Where
+4
+
+constant_7
+raw_prior_reactivationsvalue_56"Add
+'
+value_56
+
+constant_7value_57"Equal
+%
+value_56
+
+constant_7value_58"Sub
+1
+value_57
+
+constant_7
+value_58value_59"Where
+
+value_56value_60"Log
+#
+value_60
+value_59value_61"Div
+2
+raw_prior_reactivations
+value_61value_62"Mul
+>
+value_57
+raw_prior_reactivations
+value_62value_63"Where
+3
+
+constant_8
+raw_prior_plan_changesvalue_64"Add
+'
+value_64
+
+constant_8value_65"Equal
+%
+value_64
+
+constant_8value_66"Sub
+1
+value_65
+
+constant_8
+value_66value_67"Where
+
+value_64value_68"Log
+#
+value_68
+value_67value_69"Div
+1
+raw_prior_plan_changes
+value_69value_70"Mul
+=
+value_65
+raw_prior_plan_changes
+value_70value_71"Where
+*
+
+constant_9
+raw_events_7dvalue_72"Add
+'
+value_72
+
+constant_9value_73"Equal
+%
+value_72
+
+constant_9value_74"Sub
+1
+value_73
+
+constant_9
+value_74value_75"Where
+
+value_72value_76"Log
+#
+value_76
+value_75value_77"Div
+(
+raw_events_7d
+value_77value_78"Mul
+4
+value_73
+raw_events_7d
+value_78value_79"Where
+0
+constant_10
+raw_active_days_7dvalue_80"Add
+(
+value_80
+constant_10value_81"Equal
+&
+value_80
+constant_10value_82"Sub
+2
+value_81
+constant_10
+value_82value_83"Where
+
+value_80value_84"Log
+#
+value_84
+value_83value_85"Div
+-
+raw_active_days_7d
+value_85value_86"Mul
+9
+value_81
+raw_active_days_7d
+value_86value_87"Where
+9
+constant_11
+raw_active_member_events_7dvalue_88"Add
+(
+value_88
+constant_11value_89"Equal
+&
+value_88
+constant_11value_90"Sub
+2
+value_89
+constant_11
+value_90value_91"Where
+
+value_88value_92"Log
+#
+value_92
+value_91value_93"Div
+6
+raw_active_member_events_7d
+value_93value_94"Mul
+B
+value_89
+raw_active_member_events_7d
+value_94value_95"Where
+,
+constant_12
+raw_events_30dvalue_96"Add
+(
+value_96
+constant_12value_97"Equal
+&
+value_96
+constant_12value_98"Sub
+2
+value_97
+constant_12
+value_98value_99"Where
+
+value_96	value_100"Log
+%
+	value_100
+value_99	value_101"Div
++
+raw_events_30d
+	value_101	value_102"Mul
+7
+value_97
+raw_events_30d
+	value_102	value_103"Where
+2
+constant_13
+raw_active_days_30d	value_104"Add
+*
+	value_104
+constant_13	value_105"Equal
+(
+	value_104
+constant_13	value_106"Sub
+5
+	value_105
+constant_13
+	value_106	value_107"Where
+
+	value_104	value_108"Log
+&
+	value_108
+	value_107	value_109"Div
+0
+raw_active_days_30d
+	value_109	value_110"Mul
+=
+	value_105
+raw_active_days_30d
+	value_110	value_111"Where
+;
+constant_14
+raw_active_member_events_30d	value_112"Add
+*
+	value_112
+constant_14	value_113"Equal
+(
+	value_112
+constant_14	value_114"Sub
+5
+	value_113
+constant_14
+	value_114	value_115"Where
+
+	value_112	value_116"Log
+&
+	value_116
+	value_115	value_117"Div
+9
+raw_active_member_events_30d
+	value_117	value_118"Mul
+F
+	value_113
+raw_active_member_events_30d
+	value_118	value_119"Where
+-
+constant_15
+raw_events_90d	value_120"Add
+*
+	value_120
+constant_15	value_121"Equal
+(
+	value_120
+constant_15	value_122"Sub
+5
+	value_121
+constant_15
+	value_122	value_123"Where
+
+	value_120	value_124"Log
+&
+	value_124
+	value_123	value_125"Div
++
+raw_events_90d
+	value_125	value_126"Mul
+8
+	value_121
+raw_events_90d
+	value_126	value_127"Where
+2
+constant_16
+raw_active_days_90d	value_128"Add
+*
+	value_128
+constant_16	value_129"Equal
+(
+	value_128
+constant_16	value_130"Sub
+5
+	value_129
+constant_16
+	value_130	value_131"Where
+
+	value_128	value_132"Log
+&
+	value_132
+	value_131	value_133"Div
+0
+raw_active_days_90d
+	value_133	value_134"Mul
+=
+	value_129
+raw_active_days_90d
+	value_134	value_135"Where
+;
+constant_17
+raw_active_member_events_90d	value_136"Add
+*
+	value_136
+constant_17	value_137"Equal
+(
+	value_136
+constant_17	value_138"Sub
+5
+	value_137
+constant_17
+	value_138	value_139"Where
+
+	value_136	value_140"Log
+&
+	value_140
+	value_139	value_141"Div
+9
+raw_active_member_events_90d
+	value_141	value_142"Mul
+F
+	value_137
+raw_active_member_events_90d
+	value_142	value_143"Where
+.
+constant_18
+raw_events_180d	value_144"Add
+*
+	value_144
+constant_18	value_145"Equal
+(
+	value_144
+constant_18	value_146"Sub
+5
+	value_145
+constant_18
+	value_146	value_147"Where
+
+	value_144	value_148"Log
+&
+	value_148
+	value_147	value_149"Div
+,
+raw_events_180d
+	value_149	value_150"Mul
+9
+	value_145
+raw_events_180d
+	value_150	value_151"Where
+3
+constant_19
+raw_active_days_180d	value_152"Add
+*
+	value_152
+constant_19	value_153"Equal
+(
+	value_152
+constant_19	value_154"Sub
+5
+	value_153
+constant_19
+	value_154	value_155"Where
+
+	value_152	value_156"Log
+&
+	value_156
+	value_155	value_157"Div
+1
+raw_active_days_180d
+	value_157	value_158"Mul
+>
+	value_153
+raw_active_days_180d
+	value_158	value_159"Where
+<
+constant_20
+raw_active_member_events_180d	value_160"Add
+*
+	value_160
+constant_20	value_161"Equal
+(
+	value_160
+constant_20	value_162"Sub
+5
+	value_161
+constant_20
+	value_162	value_163"Where
+
+	value_160	value_164"Log
+&
+	value_164
+	value_163	value_165"Div
+:
+raw_active_member_events_180d
+	value_165	value_166"Mul
+G
+	value_161
+raw_active_member_events_180d
+	value_166	value_167"Where
+6
+constant_21
+raw_previous_events_30d	value_168"Add
+*
+	value_168
+constant_21	value_169"Equal
+(
+	value_168
+constant_21	value_170"Sub
+5
+	value_169
+constant_21
+	value_170	value_171"Where
+
+	value_168	value_172"Log
+&
+	value_172
+	value_171	value_173"Div
+4
+raw_previous_events_30d
+	value_173	value_174"Mul
+A
+	value_169
+raw_previous_events_30d
+	value_174	value_175"Where
+3
+constant_22
+raw_area_breadth_30d	value_176"Add
+*
+	value_176
+constant_22	value_177"Equal
+(
+	value_176
+constant_22	value_178"Sub
+5
+	value_177
+constant_22
+	value_178	value_179"Where
+
+	value_176	value_180"Log
+&
+	value_180
+	value_179	value_181"Div
+1
+raw_area_breadth_30d
+	value_181	value_182"Mul
+>
+	value_177
+raw_area_breadth_30d
+	value_182	value_183"Where
+1
+constant_23
+raw_lost_areas_30d	value_184"Add
+*
+	value_184
+constant_23	value_185"Equal
+(
+	value_184
+constant_23	value_186"Sub
+5
+	value_185
+constant_23
+	value_186	value_187"Where
+
+	value_184	value_188"Log
+&
+	value_188
+	value_187	value_189"Div
+/
+raw_lost_areas_30d
+	value_189	value_190"Mul
+<
+	value_185
+raw_lost_areas_30d
+	value_190	value_191"Where
+0
+constant_24
+raw_known_members	value_192"Add
+*
+	value_192
+constant_24	value_193"Equal
+(
+	value_192
+constant_24	value_194"Sub
+5
+	value_193
+constant_24
+	value_194	value_195"Where
+
+	value_192	value_196"Log
+&
+	value_196
+	value_195	value_197"Div
+.
+raw_known_members
+	value_197	value_198"Mul
+;
+	value_193
+raw_known_members
+	value_198	value_199"Where
+7
+constant_25
+raw_known_active_members	value_200"Add
+*
+	value_200
+constant_25	value_201"Equal
+(
+	value_200
+constant_25	value_202"Sub
+5
+	value_201
+constant_25
+	value_202	value_203"Where
+
+	value_200	value_204"Log
+&
+	value_204
+	value_203	value_205"Div
+5
+raw_known_active_members
+	value_205	value_206"Mul
+B
+	value_201
+raw_known_active_members
+	value_206	value_207"Where
+5
+constant_26
+raw_active_owner_count	value_208"Add
+*
+	value_208
+constant_26	value_209"Equal
+(
+	value_208
+constant_26	value_210"Sub
+5
+	value_209
+constant_26
+	value_210	value_211"Where
+
+	value_208	value_212"Log
+&
+	value_212
+	value_211	value_213"Div
+3
+raw_active_owner_count
+	value_213	value_214"Mul
+@
+	value_209
+raw_active_owner_count
+	value_214	value_215"Where
+7
+constant_27
+raw_active_manager_count	value_216"Add
+*
+	value_216
+constant_27	value_217"Equal
+(
+	value_216
+constant_27	value_218"Sub
+5
+	value_217
+constant_27
+	value_218	value_219"Where
+
+	value_216	value_220"Log
+&
+	value_220
+	value_219	value_221"Div
+5
+raw_active_manager_count
+	value_221	value_222"Mul
+B
+	value_217
+raw_active_manager_count
+	value_222	value_223"Where
+:
+constant_28
+raw_active_instructor_count	value_224"Add
+*
+	value_224
+constant_28	value_225"Equal
+(
+	value_224
+constant_28	value_226"Sub
+5
+	value_225
+constant_28
+	value_226	value_227"Where
+
+	value_224	value_228"Log
+&
+	value_228
+	value_227	value_229"Div
+8
+raw_active_instructor_count
+	value_229	value_230"Mul
+E
+	value_225
+raw_active_instructor_count
+	value_230	value_231"Where
+:
+constant_29
+raw_active_front_desk_count	value_232"Add
+*
+	value_232
+constant_29	value_233"Equal
+(
+	value_232
+constant_29	value_234"Sub
+5
+	value_233
+constant_29
+	value_234	value_235"Where
+
+	value_232	value_236"Log
+&
+	value_236
+	value_235	value_237"Div
+8
+raw_active_front_desk_count
+	value_237	value_238"Mul
+E
+	value_233
+raw_active_front_desk_count
+	value_238	value_239"Where
+3
+constant_30
+raw_owner_departures	value_240"Add
+*
+	value_240
+constant_30	value_241"Equal
+(
+	value_240
+constant_30	value_242"Sub
+5
+	value_241
+constant_30
+	value_242	value_243"Where
+
+	value_240	value_244"Log
+&
+	value_244
+	value_243	value_245"Div
+1
+raw_owner_departures
+	value_245	value_246"Mul
+>
+	value_241
+raw_owner_departures
+	value_246	value_247"Where
+2
+constant_31
+raw_lifetime_events	value_248"Add
+*
+	value_248
+constant_31	value_249"Equal
+(
+	value_248
+constant_31	value_250"Sub
+5
+	value_249
+constant_31
+	value_250	value_251"Where
+
+	value_248	value_252"Log
+&
+	value_252
+	value_251	value_253"Div
+0
+raw_lifetime_events
+	value_253	value_254"Mul
+=
+	value_249
+raw_lifetime_events
+	value_254	value_255"Where
+7
+constant_32
+raw_lifetime_active_days	value_256"Add
+*
+	value_256
+constant_32	value_257"Equal
+(
+	value_256
+constant_32	value_258"Sub
+5
+	value_257
+constant_32
+	value_258	value_259"Where
+
+	value_256	value_260"Log
+&
+	value_260
+	value_259	value_261"Div
+5
+raw_lifetime_active_days
+	value_261	value_262"Mul
+B
+	value_257
+raw_lifetime_active_days
+	value_262	value_263"Where
+C
+constant_33
+$raw_lifetime_peak_signup_week_events	value_264"Add
+*
+	value_264
+constant_33	value_265"Equal
+(
+	value_264
+constant_33	value_266"Sub
+5
+	value_265
+constant_33
+	value_266	value_267"Where
+
+	value_264	value_268"Log
+&
+	value_268
+	value_267	value_269"Div
+A
+$raw_lifetime_peak_signup_week_events
+	value_269	value_270"Mul
+N
+	value_265
+$raw_lifetime_peak_signup_week_events
+	value_270	value_271"Where
+;
+constant_34
+raw_unknown_actor_events_30d	value_272"Add
+*
+	value_272
+constant_34	value_273"Equal
+(
+	value_272
+constant_34	value_274"Sub
+5
+	value_273
+constant_34
+	value_274	value_275"Where
+
+	value_272	value_276"Log
+&
+	value_276
+	value_275	value_277"Div
+9
+raw_unknown_actor_events_30d
+	value_277	value_278"Mul
+F
+	value_273
+raw_unknown_actor_events_30d
+	value_278	value_279"Where
+:
+constant_35
+raw_unknown_role_events_30d	value_280"Add
+*
+	value_280
+constant_35	value_281"Equal
+(
+	value_280
+constant_35	value_282"Sub
+5
+	value_281
+constant_35
+	value_282	value_283"Where
+
+	value_280	value_284"Log
+&
+	value_284
+	value_283	value_285"Div
+8
+raw_unknown_role_events_30d
+	value_285	value_286"Mul
+E
+	value_281
+raw_unknown_role_events_30d
+	value_286	value_287"Where
+1
+raw_venue_type
+constant_36	value_288"Squeeze
+8
+constant_37
+	value_288	value_289"Gather*
+axis  
+8
+constant_38
+	value_288	value_290"Gather*
+axis  
++
+raw_events_30d
+	value_289	value_291"Sub
+&
+	value_291
+	value_290	value_292"Div
+8
+constant_39
+	value_288	value_293"Gather*
+axis  
+8
+constant_40
+	value_288	value_294"Gather*
+axis  
+4
+raw_active_day_rate_30d
+	value_293	value_295"Sub
+&
+	value_295
+	value_294	value_296"Div
+8
+constant_41
+	value_288	value_297"Gather*
+axis  
+8
+constant_42
+	value_288	value_298"Gather*
+axis  
+=
+ raw_events_per_active_member_30d
+	value_297	value_299"Sub
+&
+	value_299
+	value_298	value_300"Div
+8
+constant_43
+	value_288	value_301"Gather*
+axis  
+8
+constant_44
+	value_288	value_302"Gather*
+axis  
+1
+raw_area_breadth_30d
+	value_301	value_303"Sub
+&
+	value_303
+	value_302	value_304"Div
+8
+constant_45
+	value_288	value_305"Gather*
+axis  
+8
+constant_46
+	value_288	value_306"Gather*
+axis  
++
+raw_plan_price
+	value_305	value_307"Sub
+&
+	value_307
+	value_306	value_308"Div
+Ş
+raw_signup_age_days
+value_7
+raw_declared_team_size_missing
+raw_plan_price
+value_15
+raw_plan_price_vs_catalog_min
+raw_plan_version_missing
+raw_subscription_tenure_days
+raw_latest_activation_age_days
+raw_days_to_next_billing
+value_23
+value_31
+value_39
+value_47
+value_55
+value_63
+value_71
+raw_days_since_any_activity
+!raw_any_activity_recency_censored
+raw_days_since_core_activity
+"raw_core_activity_recency_censored
+raw_days_since_owner_activity
+#raw_owner_activity_recency_censored
+raw_short_history_7d
+raw_short_history_28d
+raw_short_history_30d
+raw_short_history_60d
+raw_short_history_90d
+raw_short_history_180d
+value_79
+value_87
+raw_active_day_rate_7d
+value_95
+raw_events_per_active_member_7d
+raw_active_member_fraction_7d
+	value_103
+	value_111
+raw_active_day_rate_30d
+	value_119
+ raw_events_per_active_member_30d
+raw_active_member_fraction_30d
+	value_127
+	value_135
+raw_active_day_rate_90d
+	value_143
+ raw_events_per_active_member_90d
+raw_active_member_fraction_90d
+	value_151
+	value_159
+raw_active_day_rate_180d
+	value_167
+!raw_events_per_active_member_180d
+raw_active_member_fraction_180d
+	value_175
+raw_event_change_30d
+raw_event_change_denom_zero_30d
+raw_weekly_event_slope_28d
+raw_weekly_event_cv_28d
+!raw_weekly_event_cv_zero_mean_28d
+	value_183
+raw_area_entropy_30d
+raw_area_entropy_empty_30d
+	value_191
+	value_199
+	value_207
+raw_active_member_denom_zero
+!raw_known_members_active_fraction
+	value_215
+	value_223
+	value_231
+	value_239
+raw_active_owner_fraction
+raw_active_manager_fraction
+raw_active_instructor_fraction
+raw_active_front_desk_fraction
+	value_247
+raw_days_since_owner_departure
+raw_owner_departure_seen
+	value_255
+	value_263
+	value_271
+raw_lifetime_active_day_share
+	value_279
+raw_unknown_actor_present_30d
+	value_287
+raw_unknown_role_present_30d
+raw_mobile_tracking_enabled
+raw_mobile_tracking_missing
+raw_mobile_incident_days_30d
+raw_mobile_incident_exposed_30d
+!raw_booking_cancellation_rate_30d
+'raw_booking_cancellation_denom_zero_30d
+&raw_booking_cancellation_above_one_30d
+raw_no_show_rate_30d
+raw_no_show_denom_zero_30d
+raw_no_show_above_one_30d
+raw_cutoff_month_sin
+raw_cutoff_month_cos
+	value_292
+	value_296
+	value_300
+	value_304
+	value_308	value_309"Concat*
+axis 
+(
+	value_309
+	value_309	value_310"Equal
+
+	value_310	value_311"Not
+5
+	value_311
+constant_47
+	value_309	value_312"Where
+(
+	value_312
+constant_48	value_313"Sub
+(
+	value_313
+constant_49	value_314"Div
+'
+	value_311	value_315"Cast*	
+to 
+/
+raw_venue_type
+constant_50	value_316"Equal
+'
+	value_316	value_317"Cast*	
+to 
+/
+raw_discipline
+constant_51	value_318"Equal
+'
+	value_318	value_319"Cast*	
+to 
++
+
+raw_region
+constant_52	value_320"Equal
+'
+	value_320	value_321"Cast*	
+to 
+8
+raw_acquisition_channel
+constant_53	value_322"Equal
+'
+	value_322	value_323"Cast*	
+to 
+.
+raw_plan_tier
+constant_54	value_324"Equal
+'
+	value_324	value_325"Cast*	
+to 
+m
+	value_314
+	value_315
+	value_317
+	value_319
+	value_321
+	value_323
+	value_325	value_326"Concat*
+axis 
++
+	value_326
+constant_55	value_327"MatMul
+(
+	value_327
+constant_56	value_328"Add
+
+	value_328	value_329"Sigmoid
+(
+constant_57
+	value_329	value_330"Sub
+:
+	value_330
+	value_329probabilities"Concat*
+axis 
+,
+	value_329
+constant_58	raw_score"Squeeze
+,
+	value_329
+constant_59	value_333"Greater
+,
+	value_333
+constant_58	value_334"Squeeze
+#
+	value_334label"Cast*	
+to churn-logistic-v1*B
+constant_0J      ğ?*B
+constant_1J      ğ?*B
+constant_2J      ğ?*B
+constant_3J      ğ?*B
+constant_4J      ğ?*B
+constant_5J      ğ?*B
+constant_6J      ğ?*B
+constant_7J      ğ?*B
+constant_8J      ğ?*B
+constant_9J      ğ?*Bconstant_10J      ğ?*Bconstant_11J      ğ?*Bconstant_12J      ğ?*Bconstant_13J      ğ?*Bconstant_14J      ğ?*Bconstant_15J      ğ?*Bconstant_16J      ğ?*Bconstant_17J      ğ?*Bconstant_18J      ğ?*Bconstant_19J      ğ?*Bconstant_20J      ğ?*Bconstant_21J      ğ?*Bconstant_22J      ğ?*Bconstant_23J      ğ?*Bconstant_24J      ğ?*Bconstant_25J      ğ?*Bconstant_26J      ğ?*Bconstant_27J      ğ?*Bconstant_28J      ğ?*Bconstant_29J      ğ?*Bconstant_30J      ğ?*Bconstant_31J      ğ?*Bconstant_32J      ğ?*Bconstant_33J      ğ?*Bconstant_34J      ğ?*Bconstant_35J      ğ?*Bconstant_36J       *=Bconstant_37J(4–šÂÏwY@4–šÂÏwY@LŸyZ‘ŠY@5VDÒ0[@lH#?ê©W@*=Bconstant_38J(á[]QHQZ@á[]QHQZ@¥¢¥;Ì>Z@koM«ÌZ@k½/ò5ÄY@*=Bconstant_39J(“šiÕ—0İ?“šiÕ—0İ?“÷	ˆ‘±İ?•‹©Êáİ?¿Ó0f
+Ü?*=Bconstant_40J(æUB{êÔ?æUB{êÔ? Íêo/ùÔ?­ozöÔ?¸†ğ ÄÔ?*=Bconstant_41J(H{&|wG@H{&|wG@Ußø³gG@¡­éãG@ÂÙcÂÙûE@*=Bconstant_42J(ŸLò™m4I@ŸLò™m4I@‚}ÔlaI@™@›–—H@NÕú‘I@*=Bconstant_43J(7PQ›
+@7PQ›
+@…Àé”6¸	@Øª*Ğl@õz¤„œ
+@*=Bconstant_44J(ë¸îÈ8@ë¸îÈ8@56-Óãû @y©Eí•@í<D®û–@*=Bconstant_45J(ÍVÜŞÕƒR@ÍVÜŞÕƒR@‡ş£e&S@¨ê1úQ@,«ÁÙ£›R@*=Bconstant_46J(ô÷+B@ô÷+B@mt„Â B@½yóğ`B@E’:ĞğA@*ÌgBconstant_47J¸     @r@WZ2®r"ÿ?             @Q@QŒ1+…@>°ÜÓ@             @r@     Àk@      ,@­zê“@                                                       @              @              @                                                        L7·ã.@ï9úşB.ö?Û¶mÛ¶mÛ?Uµ»±k@UUUUUU@UUUUUUå?lëˆq@HM9ª@Şİİİİİİ?y)ÇùeO@      ;@      ğ?_6=İÍ@N¬Eeµ@ÇqÇqÜ?©pÍÑh@     `X@      ğ?ÓÇÚ@F½éj@Ñ@ã8ã8Ş?>%¬úÄ@UUUUUµk@      ğ?Yš­¡,@vƒ)òY7¨¿                +š»Çã?        ï9úşB.ö?2sYBSï?                ­zê“ñ?­zê“ñ?              ğ?ï9úşB.æ?        ï9úşB.æ?              à?        UUUUUUÕ?                     @b@        û¹Ğy@[G¿
+ú°@èÀÂ«R@$İi’ì?Ù?                                      ğ?                        ;±;±³?                ¤A¤Aº?                \3&¦¡<
+ŠL9yª¼~\ÃCÑ‡Ù¿‹´l=V÷G¿‘¾ßQØ¿
+ğƒ	\ë¹¿ƒNQ>M´¿*ÌgBconstant_48J¸‡üêJÎt@õ›‡À¾ş?X] nVÏ?ÍVÜŞÕƒR@s<í&F@ıL@        ‡üêJÎt@&yqkTÚp@ˆØ—‰Çœ,@¢¦¾«V@&ŠƒC5„Ù?&¶õ„[¨Á?w°´WÀ?œjs‘QÈ?œjs‘QÈ?Ğ7‰ŸÆ?×„19¿*@@2ì”„?‰ëï%İA@¯	cr~¬°?×Û™æ¢2@)W{r?                                nJ¨ßø¾?Áîñt€Ù?¾È¡Åõ@ÈH‡–³8ò?	§¯XßÜ?ıĞX@ ±r/€%@í§q¢ÿ‘á?ƒô!¿j-@<­Pâ¶8@“šiÕ—0İ?àÆğÑ\ó@>’ïfG@_ åRÍç?vw@³3$¿bØ@”$²MZİ?ÆÏƒİö@@ØÓ¾	 v`@R®ö
+ä ì?°ì+Ck@Ê\×¨i@ñšdØQtŞ?Œ$Éç'@÷êÜ¿Úo@XÑy4#î?„ÕÌ¾!±@t{ÍñÛ÷?·ØÎ4IÀ?¡h\2Æ¿ĞõóClç?°®daƒy¿?ùw«}WÉô?R·8Côê?<
+tm±½?jÊØ¼°‘Ë?ÄwoİƒJó?©ª•~¯ò?*3(D#wT?gÊO&aî?`p_6$Œå?Y£O¯ZÊ?§Ê©×Ü?‹qÎâÊÑÊ?¦G“*İ?+"-2ŞÀ?—ØTm7ÖÑ?IK„Œ7PÁ?|+¤kÈ?2Ş@Ec@}½Ë¸şÎ?2]İe@‹Õö™Ó@ãK@Ù|@økL­sÚ?                ·™*Kac?y:À–cG?D~u%ì?        Ğ#ÿìç?êÉgâÃÀ?^@À™Ğº¶?€öÓ8ÑÿØ?y:À–c'?¢úc¿?'1Ëè¶Ê?        ‘Hº–å'ª?e.¯'f…°¿y:À–cg<3(D#w <ÈxoPm?¿Û+ƒ°ŠA<*3(D#w¤<*ÌgBconstant_49J¸â
+ŞçÅi@ÖáĞzÖ?˜®aÙ„Û?ô÷+B@‹Vgk%è?uŠ03?ò?      ğ?â
+ŞçÅi@5iÀS<Ef@LƒœYƒ!@Vå?å¥ƒã?_³Cş™ä?—T ›HòÒ?¥>~/] Ò?ç/æøâ×?ç/æøâ×?°DŒ•ŒÕ?šß&ÂB@ğo®<¹?Lqg´üX@«c'Ê•Ï?ÚŠn‘E@|ŸV“#À?      ğ?      ğ?      ğ?      ğ?q !ßûŞÔ?VYLŠPUß?Ÿ¼ªŸú?ËH¼_Yê?¦É@0yPØ?*Ò'ø½˜ú?.ÿ«ä!-@f³P2ÂÙ?`Z¯#Cı?øOè]~ñ?æUB{êÔ?RÑ³=Hı?ñ4†¯ú0I@k5A-	%Õ?~šÊGÒö?[–Ä¡8í?˜ß!ùiĞ?›œ›“Âö?'®4É7á]@ïëú(Ê?ÃÄ
+¿}í?’ÎrNâ?è*T/×Ç?K§…‡MNî?}"ŞQ²f@÷j¿Fğ@Á?Ã°çŠ1Ëı?Znœ·y#@Ùš(Z¨SÕ?Æ×ÙQ#@€fY> Ş?M«˜"Õ?Ç‡,<,ä?J¬+C<òÚ?3m9W~Ô?NCy„ÿgÜ?ıeã*†Â?¿¥½€ŠÈ?>ô,÷‹¢?~z¡¬Á?÷Ã–ƒM½?Ç¸”)T6Ô?š¸^²“õÙ?’È,ót_Ô?Ÿ§U›„¡Ä?6äE#Ã3Ë?Ø€øÚí·Ğ?#u=KË?èù¸ÅÏ•Ö?‚=ã8-T@4øl£jÛ?è#oÂ–ù?çfI’Øò?rä9	7ğ?ì¢˜ï@Î?      ğ?      ğ?y@4Ø ·?ÌD¢Y›?øÏ«‹ìÔ?      ğ?î:‡ü?sõ²'’—Õ?1|0Xú³?êqöt9ß?ÒÇü¤÷Z‹?…P´À?êÿBİzÅÙ?      ğ?âÏÔ•¶Ùå?òu^Ğ:ç?      ğ?      ğ?:”<Ïûï?      ğ?      ğ?*;Bconstant_50J(                                    *CBconstant_51J0                                           *CBconstant_52J0                                           *;Bconstant_53J(                                    *;Bconstant_54J(                                    *ßéBconstant_55JÈMÃ©3¢C·¿±À1¼ê7¿úœGşå1“?!€{@®?5ª—ğù ¿ñ
+’	‰£¿        MÃ©3¢C·¿ö%Òü¡Ø?’Ågü«©Ã¿ÌgûÉe£§¿	7áÚh›É?Ò©I¾gö–¿Ùkš|¶?‰{‘ª°Á?‰{‘ª°Á?HÓ†´§?+SW+½ş²?³kF˜?z¨d¢&?Ç¿×ŸàÌH÷?É¦”!Úñ¶?[şÿÁ»¿                                {z`	M%f¿áÜç¯™­?€Ñ‹EÔ%‹?PÒ	È³¿>$¤ş<•Ñ¿NŸ¯¼˜`>?)oÌŸ±¿%.¤Ißd£¿‡¶«x Y³?å=ÒùOÜµ?Ñ2¥ÔãPª¿,Íç®9‘©?ÁÒ›å’®¿øÃÿ9^”¿ñ"E]'¡?dí¯]¿?bB#Z·ˆÅ?
+qÒ¿ïáÉS’ØÄ¿*ì-4í^·?ÜíÆ–ekÅ¿<5
+=¶?è-jğUh¢¿Eö[»„¿)41âĞ?Ilsgı;¿Ÿ¼Á’0Ñ£?¯t9›¿éºôĞsª¿GIÅÑk\²?» {0…¿ˆFÔì¹?F4ÌZ—Â?	íÍt¸¿±¿ù~Ü±¹¿Š­æ¥Ï§¿™íĞ]à“¿a5Bz¨?f´‰U{¿¿¡}“:ƒkš?/ ßJ»¿æ•İš*ÛÃ? {æûl4§?W‹<CÌĞ¿º™æH?®?bªî^±ÈÆ¿pdolW²‡¿ı$Ô =Ã?¹fóï§•?¬ĞiPe¯¿¥ŸsĞkdŠ?åd®šÊ¿X"EXfVÒ¿Òìà2Ì?:¦0˜f Õ¿                û–3nÆ–¡¿Öş»Ì¯¥¿DfËî”ó¨?        ŠjoÂ,¾? …šwku¦¿ÕãS›m±¬¿,W1AÁª¿?FÍv£¿Ç’Ü­ÈDh?åûÊz–LÅ?        ‚E±+“•?o}y9¬İ³¿Hº—ÕÜ^Ğ?CG»ŠÈŸ¿ Øme)n«¿ºcx?J®Ò?Yu#ö¹?        Â·°f]P€¿                                                                                                                                                                                                                                                        ¿~ùûN r¿¿~ùûN r¿                                ¿~ùûN r¿¿~ùûN r¿à× J‚¿à× J‚¿à× J‚¿à× J‚¿¹—í€QŠ¿¹—í€QŠ¿O¸{²ª2b?O¸{²ª2b?O¸{²ª2b?O¸{²ª2b?4¡ÙmTH¿4¡ÙmTH¿        Š9_(š¿                ¨lUĞÏ™?                …XOIW¤¿                                                                                ¿~ùûN r¿¿~ùûN r¿¿~ùûN r¿¿~ùûN r¿        ä‰óWÃ9¬¿                                                                                                        e<O¯Ï¡?                û?A­{«?                                                ¿~ùûN r¿                                *é'•®Â¿–ĞÄ;±¿Z’×u‡ëÂ?                pµ`r–¿~iê·ÌÄ¿à…(İO®?£i
+•Öá®?                jw”¯áœÀ?Ü®BÔ½¿˜-uwÛæ¿»s«°¿                áM›\nÁ¿:÷ÛşÖ¥?nS‡õš?                Ëm~öª©¿Øa²(ã´¿q¼
+p9ö°?*Bconstant_56Jˆ³ˆÜ?	À*Bconstant_57J      ğ?*Bconstant_58J       *Bconstant_59J      à?Z%
+raw_venue_type
+
+batch
+Z%
+raw_discipline
+
+batch
+Z!
+
+raw_region
+
+batch
+Z.
+raw_acquisition_channel
+
+batch
+Z*
+raw_signup_age_days
+
+batch
+Z-
+raw_declared_team_size
+
+batch
+Z5
+raw_declared_team_size_missing
+
+batch
+Z$
+raw_plan_tier
+
+batch
+Z%
+raw_plan_price
+
+batch
+Z*
+raw_plan_seat_limit
+
+batch
+Z4
+raw_plan_price_vs_catalog_min
+
+batch
+Z/
+raw_plan_version_missing
+
+batch
+Z3
+raw_subscription_tenure_days
+
+batch
+Z5
+raw_latest_activation_age_days
+
+batch
+Z/
+raw_days_to_next_billing
+
+batch
+Z)
+raw_renewed_cycles
+
+batch
+Z2
+raw_prior_autorenew_toggles
+
+batch
+Z1
+raw_prior_payment_failures
+
+batch
+Z3
+raw_prior_payment_recoveries
+
+batch
+Z'
+raw_prior_lapses
+
+batch
+Z.
+raw_prior_reactivations
+
+batch
+Z-
+raw_prior_plan_changes
+
+batch
+Z2
+raw_days_since_any_activity
+
+batch
+Z8
+!raw_any_activity_recency_censored
+
+batch
+Z3
+raw_days_since_core_activity
+
+batch
+Z9
+"raw_core_activity_recency_censored
+
+batch
+Z4
+raw_days_since_owner_activity
+
+batch
+Z:
+#raw_owner_activity_recency_censored
+
+batch
+Z+
+raw_short_history_7d
+
+batch
+Z,
+raw_short_history_28d
+
+batch
+Z,
+raw_short_history_30d
+
+batch
+Z,
+raw_short_history_60d
+
+batch
+Z,
+raw_short_history_90d
+
+batch
+Z-
+raw_short_history_180d
+
+batch
+Z$
+raw_events_7d
+
+batch
+Z)
+raw_active_days_7d
+
+batch
+Z-
+raw_active_day_rate_7d
+
+batch
+Z2
+raw_active_member_events_7d
+
+batch
+Z6
+raw_events_per_active_member_7d
+
+batch
+Z4
+raw_active_member_fraction_7d
+
+batch
+Z%
+raw_events_30d
+
+batch
+Z*
+raw_active_days_30d
+
+batch
+Z.
+raw_active_day_rate_30d
+
+batch
+Z3
+raw_active_member_events_30d
+
+batch
+Z7
+ raw_events_per_active_member_30d
+
+batch
+Z5
+raw_active_member_fraction_30d
+
+batch
+Z%
+raw_events_90d
+
+batch
+Z*
+raw_active_days_90d
+
+batch
+Z.
+raw_active_day_rate_90d
+
+batch
+Z3
+raw_active_member_events_90d
+
+batch
+Z7
+ raw_events_per_active_member_90d
+
+batch
+Z5
+raw_active_member_fraction_90d
+
+batch
+Z&
+raw_events_180d
+
+batch
+Z+
+raw_active_days_180d
+
+batch
+Z/
+raw_active_day_rate_180d
+
+batch
+Z4
+raw_active_member_events_180d
+
+batch
+Z8
+!raw_events_per_active_member_180d
+
+batch
+Z6
+raw_active_member_fraction_180d
+
+batch
+Z.
+raw_previous_events_30d
+
+batch
+Z+
+raw_event_change_30d
+
+batch
+Z6
+raw_event_change_denom_zero_30d
+
+batch
+Z1
+raw_weekly_event_slope_28d
+
+batch
+Z.
+raw_weekly_event_cv_28d
+
+batch
+Z8
+!raw_weekly_event_cv_zero_mean_28d
+
+batch
+Z+
+raw_area_breadth_30d
+
+batch
+Z+
+raw_area_entropy_30d
+
+batch
+Z1
+raw_area_entropy_empty_30d
+
+batch
+Z)
+raw_lost_areas_30d
+
+batch
+Z(
+raw_known_members
+
+batch
+Z/
+raw_known_active_members
+
+batch
+Z3
+raw_active_member_denom_zero
+
+batch
+Z8
+!raw_known_members_active_fraction
+
+batch
+Z-
+raw_active_owner_count
+
+batch
+Z/
+raw_active_manager_count
+
+batch
+Z2
+raw_active_instructor_count
+
+batch
+Z2
+raw_active_front_desk_count
+
+batch
+Z0
+raw_active_owner_fraction
+
+batch
+Z2
+raw_active_manager_fraction
+
+batch
+Z5
+raw_active_instructor_fraction
+
+batch
+Z5
+raw_active_front_desk_fraction
+
+batch
+Z+
+raw_owner_departures
+
+batch
+Z5
+raw_days_since_owner_departure
+
+batch
+Z/
+raw_owner_departure_seen
+
+batch
+Z*
+raw_lifetime_events
+
+batch
+Z/
+raw_lifetime_active_days
+
+batch
+Z;
+$raw_lifetime_peak_signup_week_events
+
+batch
+Z4
+raw_lifetime_active_day_share
+
+batch
+Z3
+raw_unknown_actor_events_30d
+
+batch
+Z4
+raw_unknown_actor_present_30d
+
+batch
+Z2
+raw_unknown_role_events_30d
+
+batch
+Z3
+raw_unknown_role_present_30d
+
+batch
+Z2
+raw_mobile_tracking_enabled
+
+batch
+Z2
+raw_mobile_tracking_missing
+
+batch
+Z3
+raw_mobile_incident_days_30d
+
+batch
+Z6
+raw_mobile_incident_exposed_30d
+
+batch
+Z8
+!raw_booking_cancellation_rate_30d
+
+batch
+Z>
+'raw_booking_cancellation_denom_zero_30d
+
+batch
+Z=
+&raw_booking_cancellation_above_one_30d
+
+batch
+Z+
+raw_no_show_rate_30d
+
+batch
+Z1
+raw_no_show_denom_zero_30d
+
+batch
+Z0
+raw_no_show_above_one_30d
+
+batch
+Z+
+raw_cutoff_month_sin
+
+batch
+Z+
+raw_cutoff_month_cos
+
+batch
+b
+label
+	
+batchb$
+probabilities
+
+batch
+b
+	raw_score
+	
+batchB
+ r
+formatchurn-logistic-v1r
+variant
+productionrS
+registry_digest@f71cebbec6727fc788303689763cb4136c91392032e7630dc362503a75819bc2rû
+vocabñ{"acquisition_channel":["direct","partner","referral"],"discipline":["dance","mixed","movement","strength"],"plan_tier":["basic","network","studio"],"region":["east","north","south","west"],"venue_type":["multi_room","shared","single_room"]}r
+class_order[0, 1]r
+calibrationidentity

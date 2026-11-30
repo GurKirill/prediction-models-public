@@ -1,0 +1,7 @@
+{
+  "project": "example-gcp-project",
+  "dataset": "churn_delivery",
+  "location": "US",
+  "bucket": "example-churn-models",
+  "prefix": "churn/models"
+}

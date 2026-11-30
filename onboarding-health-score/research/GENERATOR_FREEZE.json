@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "purpose": "Pre-model primary generator engineering freeze; not evidence of fitted model quality or release readiness.",
+  "status": "primary_full_accepted_secondary_replication_mixed",
+  "protocol_version": 3,
+  "full_oracle_rollouts": 4000,
+  "worlds": {
+    "A": {
+      "generation_fingerprint": "d9aa6514ece1780af29c2a13405b6ca8cb00bf0b79c9131e4e1a486f9e82851d",
+      "canonical_table_hashes": {
+        "activity_daily": "f3cbc74d27738e8c6e7f48c57ea626328f9ed9762c6580011c11c29cd55b00a1",
+        "onboarding_step_events": "3f22251c213020c0d1afa05523ae82aacd4ddf4f065b4b4d3a21a8229b6d78ef",
+        "org_profile_current": "3db8bf32ced35e8ff8db6214fc4c3c74e099399dd50bd15f6311c50954709704",
+        "organizations": "fd68424c4ac02bbaf298a482bbdb218c23bf16c164ad2c17fd082dce7f0ee0c7",
+        "plans": "38c73ddc15dfd4bdbe4d9e59192295c103bedbcf0c9cf63234eaefdb73ffb18c",
+        "subscription_events": "a444dc3ddfc1df21d556b4e59d059cec9d56c6ff83b3f2db2ec376352913b7de",
+        "tracking_incidents": "72016407dfedd3acc3c79340b6aa263ee4943951015cc23698e30d9fcb0a44ee",
+        "user_events": "636f36dccea7e394cc828c924edd14e4ebdd75030f784067030f800d61e52908"
+      },
+      "seed": 2021,
+      "organizations": 12000,
+      "history_months": 48
+    },
+    "B": {
+      "generation_fingerprint": "9bbdd3680b7bca67535ae7f203d1c916988868341fca3efbb446d09d3e23452f",
+      "canonical_table_hashes": {
+        "activity_daily": "7aa5ba5e62443b236e4dddb8bc538502eef15fc1cb92ace00fc9975c954a7695",
+        "onboarding_step_events": "f2cbe580ea7d6cf4dea45c73ccac908ce44839e5d75fed8e61b121d0e5b94ef4",
+        "org_profile_current": "2cc01b7cd0a3fba7b072eeb75fcb62f7dc2cc5608e7640ea42fbd8a04c845c33",
+        "organizations": "44218f9f3ca95167e812ae0c9d3b67382965ca4ea2ae2134a86a17183244b33f",
+        "plans": "38c73ddc15dfd4bdbe4d9e59192295c103bedbcf0c9cf63234eaefdb73ffb18c",
+        "subscription_events": "41e3a62e4d1f7ea9e4a901c720c8054dde648f3ddadcc83f1d80fb6c309e2e1d",
+        "tracking_incidents": "72016407dfedd3acc3c79340b6aa263ee4943951015cc23698e30d9fcb0a44ee",
+        "user_events": "7b36053301b94859ffa44fe61476ab5577aca0007ab1590d14bdf74273fe3724"
+      },
+      "seed": 2021,
+      "organizations": 12000,
+      "history_months": 48
+    }
+  },
+  "project_proxy_summary_sha256": "5499b65d4556a6c12c66500251929f94ab715a5cc1c13127c30954e9e47759be",
+  "original_K1000_B_churn": "failed; retained in original report",
+  "secondary_medium_seed3109_B_churn": "failed; retained with pre-model investigation",
+  "scope_limits": [
+    "Revised primary K4000 and d7 oracle checks passed; original precision failure is not retroactively passed.",
+    "Primary full six numeric checks per world and own-project full/sample solo screens passed.",
+    "Secondary B-churn interval remains a failed diagnostic, not repaired by primary checks.",
+    "Freeze typed model search spaces and registry/source before the first research fit.",
+    "Do not tune generator using fitted model or final-test outcomes."
+  ],
+  "research_models_fitted_at_freeze": false
+}

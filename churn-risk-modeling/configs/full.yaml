@@ -1,0 +1,58 @@
+mode: full
+world: A
+seed: 2021
+organizations: 12000
+history_months: 48
+history_start: '2021-01-01'
+modeling:
+  trials: 40
+  inner_validation_months: 3
+  inner_stride_months: 3
+  boosting_tree_count_method: early_stopping
+  stop_validation_months: 3
+  training_seeds:
+  - 19
+  - 41
+  - 83
+  - 163
+  - 317
+diagnostics:
+  rollouts: 4000
+  bootstrap: 1000
+  permutations: 200
+  positive_cap: 1000
+  negative_cap: 3000
+  secondary_seed: 3109
+calendars:
+  activation:
+    development:
+    - 2
+    - 30
+    calibration_refit:
+    - 33
+    - 38
+    calibration_fit:
+    - 33
+    - 35
+    calibration_check:
+    - 38
+    - 38
+    test:
+    - 41
+    - 46
+  churn:
+    development:
+    - 7
+    - 32
+    calibration_refit:
+    - 35
+    - 40
+    calibration_fit:
+    - 35
+    - 36
+    calibration_check:
+    - 39
+    - 40
+    test:
+    - 43
+    - 46

@@ -1,0 +1,95 @@
+{
+  "data": {
+    "world": "A",
+    "organizations": 1024,
+    "months": 48,
+    "data_seed": 7741,
+    "training_seed": 19
+  },
+  "selected_C": 0.1,
+  "development": {
+    "final": {
+      "rows": 5604,
+      "positive": 401
+    },
+    "train3": {
+      "rows": 3038,
+      "positive": 214
+    },
+    "train4": {
+      "rows": 3958,
+      "positive": 278
+    },
+    "val3": {
+      "rows": 944,
+      "positive": 62
+    },
+    "val4": {
+      "rows": 1014,
+      "positive": 84
+    }
+  },
+  "calibration": {
+    "logistic": "identity",
+    "recency": "platt"
+  },
+  "test": {
+    "row_start": "2024-07-01T00:00:00+00:00",
+    "row_end": "2024-11-01T00:00:00+00:00",
+    "label_as_of": "2025-01-01T00:00:00+00:00",
+    "physical": 1758,
+    "mature": 1758,
+    "evaluable": 1758,
+    "orgs": 569,
+    "n0": 1616,
+    "n1": 142
+  },
+  "metrics": {
+    "logistic": {
+      "macro_snapshot_ap": 0.1878876701926304,
+      "brier": 0.07242936298777593,
+      "log_loss": 0.2728535893465658,
+      "roc_auc_pooled": 0.6498134848696138
+    },
+    "recency": {
+      "macro_snapshot_ap": 0.14733898390225605,
+      "brier": 0.07425323589698034,
+      "log_loss": 0.2807015577397037,
+      "roc_auc_pooled": 0.6636474166782875
+    }
+  },
+  "decisions": [
+    {
+      "model": "logistic",
+      "recall": 0.007042253521126761,
+      "served_positive": 2
+    },
+    {
+      "model": "recency",
+      "recall": 0.0,
+      "served_positive": 0
+    }
+  ],
+  "parity": [
+    {
+      "rows": 12,
+      "max_raw_score_delta": 1.5612511283791264e-16,
+      "max_probability_delta": 1.5612511283791264e-16
+    },
+    {
+      "rows": 12,
+      "max_raw_score_delta": 1.6653345369377348e-16,
+      "max_probability_delta": 2.220446049250313e-16
+    },
+    {
+      "rows": 12,
+      "max_raw_score_delta": 1.5612511283791264e-16,
+      "max_probability_delta": 1.5612511283791264e-16
+    }
+  ],
+  "onnx_sha256": {
+    "models/sample_v1": "2622d800403629e5de96f76b0bca44ab5697681f80dbaaac0000c2b20a86e3c7",
+    "models/retrain_v1": "2622d800403629e5de96f76b0bca44ab5697681f80dbaaac0000c2b20a86e3c7"
+  },
+  "cloud_status": "NOT_RUN"
+}

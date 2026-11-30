@@ -1,0 +1,77 @@
+{
+  "data": {
+    "world": "A",
+    "organizations": 1024,
+    "months": 48,
+    "data_seed": 7741,
+    "training_seed": 19
+  },
+  "selected_C": 0.1,
+  "development": {
+    "final_dev": {
+      "rows": 528,
+      "positive": 240
+    },
+    "outer_train_3": {
+      "rows": 405,
+      "positive": 178
+    },
+    "outer_train_4": {
+      "rows": 449,
+      "positive": 195
+    },
+    "outer_validation_3": {
+      "rows": 31,
+      "positive": 16
+    },
+    "outer_validation_4": {
+      "rows": 71,
+      "positive": 40
+    }
+  },
+  "calibration": {
+    "checklist": "platt",
+    "logistic": "platt"
+  },
+  "test": {
+    "row_start": "2024-05-01T00:00:00+00:00",
+    "row_end": "2024-11-01T00:00:00+00:00",
+    "label_as_of": "2025-01-01T00:00:00+00:00",
+    "physical": 126,
+    "mature": 126,
+    "evaluable": 118,
+    "orgs": 118,
+    "n0": 70,
+    "n1": 48
+  },
+  "metrics": {
+    "checklist": {
+      "roc_auc": 0.5952380952380952,
+      "brier": 0.23626761495292872,
+      "log_loss": 0.6655264174248097
+    },
+    "logistic": {
+      "roc_auc": 0.7904761904761904,
+      "brier": 0.18872180848139058,
+      "log_loss": 0.560018502001673
+    }
+  },
+  "decisions": [],
+  "parity": [
+    {
+      "rows": 13,
+      "max_raw_score_delta": 2.220446049250313e-16,
+      "max_probability_delta": 1.6653345369377348e-16
+    },
+    {
+      "rows": 13,
+      "max_raw_score_delta": 2.220446049250313e-16,
+      "max_probability_delta": 1.6653345369377348e-16
+    }
+  ],
+  "onnx_sha256": {
+    "models/v1": "5d4e05fd1ba2d36fa86d05eb81b128901fc4e4e57754d42974634f867a58cbf9",
+    "models/v2": "5d4e05fd1ba2d36fa86d05eb81b128901fc4e4e57754d42974634f867a58cbf9"
+  },
+  "cloud_status": "NOT_RUN"
+}

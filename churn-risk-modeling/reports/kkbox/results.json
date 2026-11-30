@@ -1,0 +1,280 @@
+{
+  "source": {
+    "transactions": "transactions.csv.7z",
+    "listens": "user_logs.csv.7z"
+  },
+  "versions": {
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1"
+  },
+  "sample_modulus": 8,
+  "features": [
+    "recency_days",
+    "active_days_7d",
+    "active_days_30d",
+    "active_days_previous_30d",
+    "listen_seconds_30d",
+    "listen_seconds_previous_30d",
+    "distinct_tracks_last_30d_sum",
+    "days_since_transaction",
+    "days_until_expiry",
+    "auto_renew",
+    "cancelled",
+    "plan_days"
+  ],
+  "model_params": {
+    "max_iter": 120,
+    "max_leaf_nodes": 15,
+    "learning_rate": 0.06,
+    "l2_regularization": 1.0,
+    "min_samples_leaf": 100,
+    "early_stopping": false,
+    "random_state": 19
+  },
+  "train": {
+    "cutoffs": [
+      "2016-07-01",
+      "2016-08-01",
+      "2016-09-01"
+    ],
+    "rows": 300411,
+    "positives": 18106,
+    "unique_subscribers": 120842,
+    "observed_through": "2016-10-30"
+  },
+  "holdout": {
+    "cutoffs": [
+      "2016-11-01",
+      "2016-12-01"
+    ],
+    "unique_subscribers": 123821,
+    "observed_through": "2017-01-30",
+    "subscribers_also_seen_in_training": 97727
+  },
+  "cohort_audit": [
+    {
+      "cutoff": "2016-07-01",
+      "ambiguous_latest_day": 6804
+    },
+    {
+      "cutoff": "2016-08-01",
+      "ambiguous_latest_day": 6770
+    },
+    {
+      "cutoff": "2016-09-01",
+      "ambiguous_latest_day": 6722
+    },
+    {
+      "cutoff": "2016-11-01",
+      "ambiguous_latest_day": 6804
+    },
+    {
+      "cutoff": "2016-12-01",
+      "ambiguous_latest_day": 6993
+    }
+  ],
+  "coverage": {
+    "listening_days_checked": 243,
+    "listening_first_required": "2016-04-02",
+    "listening_last_required": "2016-11-30",
+    "transaction_days_checked": 761,
+    "transaction_first_required": "2015-01-01",
+    "transaction_last_required": "2017-01-30"
+  },
+  "transaction_audit": {
+    "sampled_rows": 2694696,
+    "valid_rows": 2557389,
+    "source_max_date": "2017-02-28"
+  },
+  "activity_audit": {
+    "source_max_date_yyyymmdd": 20170228,
+    "scanned_rows": 392106543,
+    "staged_positive_rows": 12701269
+  },
+  "audit": {
+    "cutoff_replays": {
+      "2016-07-01": {
+        "rows": 95709,
+        "feature_count": 12,
+        "max_abs_numeric_delta": 1.1641532182693481e-09
+      },
+      "2016-08-01": {
+        "rows": 99547,
+        "feature_count": 12,
+        "max_abs_numeric_delta": 9.313225746154785e-10
+      },
+      "2016-09-01": {
+        "rows": 105155,
+        "feature_count": 12,
+        "max_abs_numeric_delta": 9.313225746154785e-10
+      },
+      "2016-11-01": {
+        "rows": 110843,
+        "feature_count": 12,
+        "max_abs_numeric_delta": 9.313225746154785e-10
+      },
+      "2016-12-01": {
+        "rows": 109531,
+        "feature_count": 12,
+        "max_abs_numeric_delta": 9.313225746154785e-10
+      }
+    },
+    "train_labels_match_without_holdout_transactions": true,
+    "train_holdout_snapshot_overlap": 0,
+    "train_unseen_subscriber_overlap": 0,
+    "original_holdout_metrics_reproduced": true,
+    "model_refit": false,
+    "model_sha256": "a43adeae76565dcc2b514c1a5302a456c8391b91b19df81c1e492a3cbc06830f"
+  },
+  "temporal_holdout": {
+    "recency": {
+      "months": [
+        {
+          "cutoff": "2016-11-01",
+          "rows": 110843,
+          "positives": 11345,
+          "prevalence": 0.10235197531643857,
+          "roc_auc": 0.56825793203344,
+          "top10_selected": 11085,
+          "top10_true_positives": 1541,
+          "top10_precision": 0.13901668921966623,
+          "top10_recall": 0.1358307624504187
+        },
+        {
+          "cutoff": "2016-12-01",
+          "rows": 109531,
+          "positives": 10343,
+          "prevalence": 0.09442988742912965,
+          "roc_auc": 0.5443465290864127,
+          "top10_selected": 10954,
+          "top10_true_positives": 1314,
+          "top10_precision": 0.11995618039072485,
+          "top10_recall": 0.12704244416513585
+        }
+      ],
+      "pooled": {
+        "rows": 220374,
+        "positives": 21688,
+        "prevalence": 0.09841451350885314,
+        "roc_auc": 0.5568252453338092,
+        "top10_selected": 22039,
+        "top10_true_positives": 2855,
+        "top10_precision": 0.12954308271700168,
+        "top10_recall": 0.1316396163777204
+      }
+    },
+    "model": {
+      "months": [
+        {
+          "cutoff": "2016-11-01",
+          "rows": 110843,
+          "positives": 11345,
+          "prevalence": 0.10235197531643857,
+          "roc_auc": 0.951315464805647,
+          "top10_selected": 11085,
+          "top10_true_positives": 8951,
+          "top10_precision": 0.8074875958502481,
+          "top10_recall": 0.7889819303657999
+        },
+        {
+          "cutoff": "2016-12-01",
+          "rows": 109531,
+          "positives": 10343,
+          "prevalence": 0.09442988742912965,
+          "roc_auc": 0.8329086947689803,
+          "top10_selected": 10954,
+          "top10_true_positives": 6749,
+          "top10_precision": 0.6161219645791491,
+          "top10_recall": 0.6525186116213865
+        }
+      ],
+      "pooled": {
+        "rows": 220374,
+        "positives": 21688,
+        "prevalence": 0.09841451350885314,
+        "roc_auc": 0.8971794424243711,
+        "top10_selected": 22039,
+        "top10_true_positives": 15700,
+        "top10_precision": 0.7123735196696764,
+        "top10_recall": 0.7239026189597935
+      }
+    }
+  },
+  "unseen_subscribers": {
+    "unique_subscribers": 26094,
+    "comparisons": {
+      "recency": {
+        "months": [
+          {
+            "cutoff": "2016-11-01",
+            "rows": 15962,
+            "positives": 8705,
+            "prevalence": 0.5453577245959152,
+            "roc_auc": 0.648652789198284,
+            "top10_selected": 1597,
+            "top10_true_positives": 1164,
+            "top10_precision": 0.7288666249217283,
+            "top10_recall": 0.13371625502584722
+          },
+          {
+            "cutoff": "2016-12-01",
+            "rows": 16801,
+            "positives": 6374,
+            "prevalence": 0.37938217963216475,
+            "roc_auc": 0.5895255565092544,
+            "top10_selected": 1681,
+            "top10_true_positives": 857,
+            "top10_precision": 0.5098155859607376,
+            "top10_recall": 0.1344524631314716
+          }
+        ],
+        "pooled": {
+          "rows": 32763,
+          "positives": 15079,
+          "prevalence": 0.4602447883282972,
+          "roc_auc": 0.621617509091341,
+          "top10_selected": 3278,
+          "top10_true_positives": 2021,
+          "top10_precision": 0.6165344722391702,
+          "top10_recall": 0.13402745540155184
+        }
+      },
+      "model": {
+        "months": [
+          {
+            "cutoff": "2016-11-01",
+            "rows": 15962,
+            "positives": 8705,
+            "prevalence": 0.5453577245959152,
+            "roc_auc": 0.9531128138119649,
+            "top10_selected": 1597,
+            "top10_true_positives": 1584,
+            "top10_precision": 0.9918597370068879,
+            "top10_recall": 0.1819643882825962
+          },
+          {
+            "cutoff": "2016-12-01",
+            "rows": 16801,
+            "positives": 6374,
+            "prevalence": 0.37938217963216475,
+            "roc_auc": 0.9292982327956774,
+            "top10_selected": 1681,
+            "top10_true_positives": 1669,
+            "top10_precision": 0.9928613920285544,
+            "top10_recall": 0.26184499529337935
+          }
+        ],
+        "pooled": {
+          "rows": 32763,
+          "positives": 15079,
+          "prevalence": 0.4602447883282972,
+          "roc_auc": 0.9443559291643817,
+          "top10_selected": 3278,
+          "top10_true_positives": 3253,
+          "top10_precision": 0.9923733984136669,
+          "top10_recall": 0.21573048610650575
+        }
+      }
+    }
+  }
+}
