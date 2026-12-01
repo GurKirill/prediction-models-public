@@ -1,10 +1,38 @@
 # Predicting repeat attendance after signup
 
-Score eligible accounts that are still active 14 days after signup. Use only data available by then. The target is attendance in at least three of the four weeks starting on day 28.
+## Problem
 
-On 118 held-out organizations from the simulator, logistic regression reached a ROC-AUC of 0.790. The checklist baseline reached 0.595. Both models used Platt calibration. The separate calibration check had just 13 observations.
+At day 14 after signup, estimate which active accounts will keep attending. The SaaS study counts an account as successful if it attends in at least three of the four weeks starting on day 28.
 
-[Notebook](research/activation_cloud_research.ipynb) · [ONNX model](models/v1/model.onnx) · [Metrics](reports/study/summary.json) · [SaaS evaluation checks](reports/reviews/final-study/review.md)
+## Approach
+
+Use activity and onboarding steps recorded in the first two weeks. Train on earlier registrations and evaluate on later ones. The SaaS baseline counts completed onboarding steps. The KKBox experiment compares against the number of early listening days.
+
+## Implementation
+
+The Python pipeline builds day-14 features, fits the model, tests it on a later signup cohort and exports it to ONNX for local batch scoring. The notebook shows how the KKBox study checked registration coverage and kept the training and test subscribers separate. [Notebook](research/activation_cloud_research.ipynb) · [SaaS study protocol](research/STUDY_PROTOCOL.md)
+
+## Results
+
+On 118 simulated organizations in the final test, logistic regression reached **0.790 ROC-AUC** against **0.595** for the checklist. On late KKBox registrations, boosting reached 0.8029 versus 0.7862 for early listening days and found three additional repeat listeners in the top 10%. [SaaS metrics](reports/study/summary.json) · [KKBox metrics](reports/kkbox/results.json) · [ONNX export](models/v1/model.onnx)
+
+## Limitations
+
+The SaaS model and baseline both used Platt calibration. The separate calibration check had 13 observations, so the probability calibration remains experimental and needs a larger sample. The ONNX export was checked locally. BigQuery import and prediction SQL are prepared. Cloud execution and prediction parity are unverified. [SaaS evaluation checks](reports/reviews/final-study/review.md)
+
+## Quick local demo
+
+From this project directory, run the following to fit a small model on generated rows, compare Python and ONNX predictions, and preview the BigQuery queries. See the [installation notes](docs/INSTALL.md) for Python and OpenMP requirements.
+
+```sh
+uv sync --frozen --group cloud
+demo_dir="$(mktemp -d)"
+.venv/bin/python scripts/activation_cloud_retrain.py --smoke --output "$demo_dir/model" &&
+.venv/bin/python scripts/activation_cloud_load.py "$demo_dir/model" \
+  --config configs/study-cloud.example.json --version demo
+```
+
+The model, local parity report and `cloud-plan-demo.json` are in `model/` inside the temporary directory.
 
 ## KKBox early engagement
 
@@ -17,6 +45,8 @@ The model trained on 9,218 registrations from April–July 2016. The test used 6
 | ROC-AUC | 0.7862 | 0.8029 |
 | Average precision | 0.8621 | 0.8742 |
 | Repeat listeners in the top 10% | 585 of 642 | 588 of 642 |
+| Top-10% precision | 91.1% | 91.6% |
+| Top-10% recall | 13.3% | 13.4% |
 
 The model improved ROC-AUC in all three months. The top-decile gain was three listeners. The archive covers every required date through February 24, 2017. We could link 87.1% of sampled billing IDs in the study interval to a registration date. The test includes 6,410 of 63,691 sampled late registrations because of the day-14 subscription rule. [Coverage and metrics](reports/kkbox/results.json) · [KKBox protocol](research/kkbox/PROTOCOL.md)
 
@@ -65,7 +95,5 @@ To preview the SQL locally, run:
 .venv/bin/python scripts/activation_cloud_load.py models/v1 --model-version v1 \
   --config configs/study-cloud.example.json --sql-dir runs/onboarding-sql
 ```
-
-For a small local fit and scoring check, run `.venv/bin/python scripts/activation_cloud_retrain.py --smoke --output runs/onboarding-smoke`.
 
 The notebook and ONNX example use the included reports and model. A registered SaaS refit requires its frozen simulator inputs and evaluation store. [SaaS study protocol](research/STUDY_PROTOCOL.md)

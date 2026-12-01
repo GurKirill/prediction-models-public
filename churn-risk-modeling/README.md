@@ -1,16 +1,50 @@
 # Predicting subscription churn
 
-Once a month, score each eligible active account using the activity and subscription history available on that date. The model estimates the probability of a lapse within the next 45 days. A lapse counts only if the account doesn't reactivate within 14 days of that lapse.
+## Problem
 
-Across four held-out months of simulated data, logistic regression reached a mean monthly average precision of 0.188 against 0.147 for recency. Recency had a higher pooled ROC-AUC (0.664 vs. 0.650). A probability above 0.5 flagged two rows and caught one of 142 positive snapshots.
+Each month, identify active accounts that are likely to let their subscription lapse. In the SaaS study, a lapse counts if it starts within 45 days and the account stays inactive for the following 14 days.
 
-[Notebook](research/churn.ipynb) · [ONNX model](models/sample_v1/model.onnx) · [Metrics](reports/study/summary.json) · [SaaS evaluation checks](reports/reviews/final-study/review.md)
+## Approach
+
+Build each monthly snapshot from the activity and subscription history visible on that date. Train on earlier months and evaluate on later ones. The SaaS comparison uses days since the last activity as its baseline. The KKBox experiment uses days since the last listen.
+
+## Implementation
+
+The Python pipeline builds features, trains models, evaluates both methods on the same snapshots and scores batches of rows through ONNX Runtime. The study protocol specified logistic regression for the SaaS export up front. Its regularization setting was selected by log loss on two earlier validation folds, before the final test. [SaaS study protocol](research/STUDY_PROTOCOL.md)
+
+## Results
+
+| Simulated SaaS test metric | Logistic regression | Recency |
+| --- | ---: | ---: |
+| Mean monthly average precision | **0.188** | 0.147 |
+| Pooled ROC-AUC | 0.650 | **0.664** |
+
+Average precision measures how well the ranking concentrates churn cases near the top. Averaging it by month gives each monthly review equal weight. Pooled ROC-AUC measures ranking across all held-out rows, including pairs from different months. For that comparison, recency performed better. The KKBox benchmark below uses gradient boosting and a separate holdout. [Notebook](research/churn.ipynb) · [SaaS metrics](reports/study/summary.json) · [ONNX export](models/sample_v1/model.onnx)
+
+## Limitations
+
+The SaaS test covers four simulated months. At a probability above 0.5, logistic regression flagged two rows and caught one of 142 positive snapshots. The ONNX export was checked locally. BigQuery import and prediction SQL are prepared. Cloud execution and prediction parity are unverified. [SaaS evaluation checks](reports/reviews/final-study/review.md)
+
+## Quick local demo
+
+From this project directory, run the following to fit a small model on generated rows, compare Python and ONNX predictions, and write the BigQuery queries locally. See the [installation notes](docs/INSTALL.md) for Python and OpenMP requirements.
+
+```sh
+uv sync --frozen --group cloud
+demo_dir="$(mktemp -d)"
+.venv/bin/python scripts/churn_cloud_retrain.py --smoke \
+  --output-dir "$demo_dir" --version demo &&
+.venv/bin/python scripts/churn_cloud_deploy.py \
+  --artifact-dir "$demo_dir/demo" --config configs/churn-cloud.example.json
+```
+
+The model and local parity report are in `demo/` inside the temporary directory. The generated SQL and deployment report are in `demo/cloud-plan/`.
 
 ## KKBox renewal risk
 
 A separate experiment uses real listening and billing history from KKBOX. Histogram gradient boosting trained on 300,411 snapshots from July–September 2016 and scored 220,374 snapshots from November–December. The latest training label matured on October 30. We also scored the 32,763 late snapshots from 26,094 subscribers absent from all training months, using the same fitted model. [KKBOX dataset](https://www.kaggle.com/competitions/kkbox-churn-prediction-challenge/data)
 
-| Late group | Method | ROC-AUC | Churn found / all positive snapshots | Precision | Recall |
+| Late group | Method | ROC-AUC | Top-10% hits / all positive snapshots | Top-10% precision | Top-10% recall |
 | --- | --- | ---: | ---: | ---: | ---: |
 | All late snapshots | Recency | 0.5568 | 2,855 of 21,688 | 13.0% | 13.2% |
 | All late snapshots | Boosting | 0.8972 | 15,700 of 21,688 | 71.2% | 72.4% |
